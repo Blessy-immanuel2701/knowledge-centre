@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Centre - CHRIST (Deemed to be University)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#222}
+  header{background:#1b3a8a;color:#fff;padding:18px 24px}
+  header h1{margin:0;font-size:26px}
+  header p{margin:4px 0 0;opacity:.9}
+  nav{background:#142b66;padding:10px 24px}
+  nav a{color:#fff;margin-right:20px;text-decoration:none;font-size:15px}
+  .hero{padding:50px 24px;text-align:center;background:#e8edfa}
+  .hero h2{margin:0 0 10px;font-size:30px;color:#1b3a8a}
+  .hero input{padding:10px;width:60%;max-width:420px;border:1px solid #aaa;border-radius:4px}
+  .hero button{padding:10px 18px;border:0;background:#1b3a8a;color:#fff;border-radius:4px;cursor:pointer}
+  .cards{display:flex;flex-wrap:wrap;gap:16px;padding:24px;justify-content:center}
+  .card{background:#fff;border-radius:8px;padding:18px;width:260px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+  .card h3{margin-top:0;color:#1b3a8a}
+  table{margin:0 auto 30px;border-collapse:collapse;background:#fff;width:90%;max-width:700px}
+  th,td{border:1px solid #ccc;padding:8px 12px;text-align:left}
+  th{background:#1b3a8a;color:#fff}
+  .info{text-align:center;padding:10px 24px 30px}
+  footer{background:#142b66;color:#fff;text-align:center;padding:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="libname">Knowledge Centre</h1>
+  <p>CHRIST (Deemed to be University)</p>
+</header>
+<nav>
+  <a href="#">Home</a><a href="#books">Books</a><a href="#info">Library Info</a><a href="#">Contact</a>
+</nav>
+
+<section class="hero">
+  <h2>Welcome to the Knowledge Centre</h2>
+  <p>Search books, journals and digital resources.</p>
+  <input type="text" placeholder="Search by title, author or ISBN">
+  <button>Search</button>
+</section>
+
+<section class="cards">
+  <div class="card"><h3>Issue &amp; Return</h3><p>Borrow and return books at the circulation desk.</p></div>
+  <div class="card"><h3>Digital Library</h3><p>Access e-books and online journals.</p></div>
+  <div class="card"><h3>Reading Rooms</h3><p>Quiet spaces for study and group work.</p></div>
+</section>
+
+<h2 id="books" style="text-align:center;color:#1b3a8a">Featured Books</h2>
+<table>
+  <tr><th>Title</th><th>Author</th><th>Status</th></tr>
+  <tr><td>Introduction to Algorithms</td><td>Cormen et al.</td><td>Available</td></tr>
+  <tr><td>Computer Networks</td><td>Andrew Tanenbaum</td><td>Issued</td></tr>
+  <tr><td>Database System Concepts</td><td>Silberschatz</td><td>Available</td></tr>
+</table>
+
+<section class="info" id="info">
+  <h2 style="color:#1b3a8a">Library Info (loaded from Kubernetes ConfigMap)</h2>
+  <p id="hours">Config not loaded</p>
+  <p id="contact"></p>
+</section>
+
+<footer>&copy; Knowledge Centre, CHRIST (Deemed to be University) - Demo project</footer>
+
+<script src="config.js"></script>
+<script>
+  if (window.APP_CONFIG) {
+    document.getElementById("libname").textContent = window.APP_CONFIG.libraryName;
+    document.getElementById("hours").textContent = "Timings: " + window.APP_CONFIG.hours;
+    document.getElementById("contact").textContent = "Contact: " + window.APP_CONFIG.contact;
+  }
+</script>
+</body>
+</html>

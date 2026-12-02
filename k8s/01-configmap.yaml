@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: knowledge-centre-config
+data:
+  config.js: |
+    window.APP_CONFIG = {
+      libraryName: "Knowledge Centre - Config Loaded",
+      hours: "Mon-Sat, 8:00 AM to 8:00 PM",
+      contact: "library@example.com"
+    };

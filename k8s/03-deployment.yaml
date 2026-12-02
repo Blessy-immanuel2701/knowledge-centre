@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: knowledge-centre
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: knowledge-centre
+  template:
+    metadata:
+      labels:
+        app: knowledge-centre
+    spec:
+      containers:
+      - name: web
+        image: knowledge-centre:v1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+        envFrom:
+        - secretRef:
+            name: knowledge-centre-secret
+        volumeMounts:
+        - name: config-volume
+          mountPath: /usr/share/nginx/html/config.js
+          subPath: config.js
+      volumes:
+      - name: config-volume
+        configMap:
+          name: knowledge-centre-config
